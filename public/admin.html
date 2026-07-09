@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de gestión — TriageCHILE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .acciones-fila { display:flex; gap:0.3rem; flex-wrap:wrap; align-items:center }
+    .acciones-fila select { width:auto; font-size:0.85rem; padding:0.3rem 0.5rem }
+    .acciones-fila button { font-size:0.85rem; padding:0.3rem 0.7rem }
+  </style>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca">
+      <div class="logo" aria-hidden="true">🏥</div>
+      <div>
+        <h1>Triage<span>CHILE</span></h1>
+        <div class="subtitulo">Panel de gestión · uso interno</div>
+      </div>
+    </div>
+    <div id="zonaSesion"></div>
+  </header>
+
+  <!-- Inicio de sesión -->
+  <main class="contenedor" id="vistaLogin" style="max-width: 480px;">
+    <section class="tarjeta">
+      <h2 style="margin-bottom:1.2rem;text-align:center;font-weight:700">Acceso al Panel</h2>
+      <div class="formulario">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" type="text" autocomplete="username" placeholder="Nombre de usuario">
+        <label for="clave">Contraseña</label>
+        <input id="clave" type="password" autocomplete="current-password" placeholder="••••••••">
+        <button id="btnLogin" type="button" style="margin-top:0.3rem">Iniciar sesión</button>
+        <p class="error" id="errorLogin" role="alert" hidden style="margin-top:0.4rem;text-align:center"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Panel principal -->
+  <main class="contenedor" id="vistaPanel" hidden>
+    <section class="contadores">
+      <div class="contador">
+        <div class="cifra" id="pEspera">0</div>
+        <div class="etiqueta">En espera</div>
+      </div>
+      <div class="contador">
+        <div class="cifra" id="pAtencion">0</div>
+        <div class="etiqueta">En atención</div>
+      </div>
+    </section>
+
+    <section class="tarjeta" style="margin-bottom:1.2rem">
+      <h2>Ingresar paciente categorizado</h2>
+      <div class="formulario" style="flex-direction:row;flex-wrap:wrap;align-items:end;gap:0.8rem">
+        <div style="flex:1;min-width:180px"><label for="fRut">RUT</label><input id="fRut" placeholder="12.345.678-9"></div>
+        <div style="flex:2;min-width:220px"><label for="fNombre">Nombre completo</label><input id="fNombre" placeholder="Nombre Apellido"></div>
+        <div style="min-width:150px"><label for="fCategoria">Categoría</label>
+          <select id="fCategoria">
+            <option value="C1">C1 · Inmediato</option>
+            <option value="C2">C2 · Muy urgente</option>
+            <option value="C3" selected>C3 · Urgente</option>
+            <option value="C4">C4 · Menos urgente</option>
+            <option value="C5">C5 · No urgente</option>
+          </select>
+        </div>
+        <button id="btnIngresar" type="button">Ingresar</button>
+        <button id="btnLlamar" type="button" class="secundario">Llamar siguiente</button>
+      </div>
+      <p class="error" id="errorPanel" role="alert" hidden style="margin-top:0.6rem"></p>
+    </section>
+
+    <section class="tarjeta" style="margin-bottom:1.2rem;padding:0;overflow:hidden">
+      <div style="padding:1.2rem 1.5rem;border-bottom:1px solid var(--border)">
+        <h2 style="margin:0">Cola en tiempo real</h2>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Ticket</th><th>Paciente</th><th>Categoría</th><th>Espera est.</th><th>Box</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="tablaCola"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Métricas de hoy</h2>
+      <table>
+        <thead><tr><th>Categoría</th><th>Atendidos</th><th>Espera promedio</th></tr></thead>
+        <tbody id="tablaMetricas"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

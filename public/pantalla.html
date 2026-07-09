@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información Servicio Urgencia — TriageCHILE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca">
+      <div class="logo" aria-hidden="true">🏥</div>
+      <div>
+        <h1>Triage<span>CHILE</span></h1>
+        <div class="subtitulo">Información Servicio Urgencia · Tiempo Real</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <div style="display:flex;gap:0.4rem;align-items:center">
+        <span style="width:8px;height:8px;border-radius:50%;background:#34C759;display:inline-block;box-shadow:0 0 8px rgba(52,199,89,0.5)"></span>
+        <span style="font-size:0.8rem;color:var(--text-muted)">En vivo</span>
+      </div>
+      <div class="reloj" id="reloj" aria-live="off" style="font-size:1.5rem;padding:0.35rem 1rem">--:--</div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="contadores" aria-label="Resumen de pacientes">
+      <div class="contador">
+        <div class="cifra" id="totalEspera">0</div>
+        <div class="etiqueta">Pacientes en espera</div>
+      </div>
+      <div class="contador">
+        <div class="cifra" id="totalAtencion">0</div>
+        <div class="etiqueta">En atención</div>
+      </div>
+    </section>
+
+    <section aria-label="Tiempo de espera por categorización">
+      <div class="categorias" id="categorias"></div>
+    </section>
+
+    <section class="tarjeta" aria-label="Listado de pacientes" style="padding:0;overflow:hidden">
+      <div style="padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Pacientes en Sala</h2>
+        <div style="font-size:0.8rem;color:var(--text-muted);display:flex;gap:1rem">
+          <span>🟢 En atención</span>
+          <span>🔵 Categorizado</span>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Paciente</th>
+              <th>Categorización</th>
+              <th>Tiempo estimado</th>
+              <th>Box</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPacientes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="pie-actualizacion" id="pie">Conectando al servidor...</p>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/pantalla.js"></script>
+</body>
+</html>

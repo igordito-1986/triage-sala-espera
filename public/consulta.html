@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta tu estado — TriageCHILE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca">
+      <div class="logo" aria-hidden="true">🏥</div>
+      <div>
+        <h1>Triage<span>CHILE</span></h1>
+        <div class="subtitulo">Consulta tu estado de atención</div>
+      </div>
+    </div>
+    <button class="secundario" id="btnOscuro" type="button">🌙 Modo oscuro</button>
+  </header>
+
+  <main class="contenedor" style="max-width: 640px;">
+    <section class="tarjeta">
+      <div class="formulario">
+        <label for="entrada">Ingresa tu RUT o tu número de ticket</label>
+        <input id="entrada" type="text" placeholder="Ej: 12.345.678-9 o A-014"
+               autocomplete="off" inputmode="text" aria-describedby="ayuda">
+        <small id="ayuda" style="color:var(--text-muted);font-size:0.85rem">Los datos de los pacientes aparecen protegidos en la pantalla pública. Aquí ves tu información personal.</small>
+        <button id="btnConsultar" type="button">Consultar mi estado</button>
+        <p class="error" id="mensajeError" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <section class="tarjeta resultado" id="resultado" hidden aria-live="polite"></section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/consulta.js"></script>
+</body>
+</html>
